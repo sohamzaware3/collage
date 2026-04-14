@@ -1,0 +1,31 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    {% comment %} {{ data }} {% endcomment %}
+    {% for s in data %}
+    <p>   {{ s.no }}     | ------------------------>  {{ s.name }}  </p>
+    
+    {% endfor %}
+    <div class="table">
+        {% csrf_token %}
+        <form action="" method="POST" name='form'>
+            {% csrf_token %}
+            <input type="text" placeholder="name" name='name'>
+            <input type="no" placeholder="Number" name='no'>
+            <button type="submit">Submit</button>
+        </form>
+        {{ alert }}
+    </div>
+
+    <div>
+        {{ name }}
+        {{ no }}
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static "skill_matcher/style.css" %}">
+</head>
+<body>
+
+
+   
+
+    
+
+  
+   
+    <div class="fill_data">
+        <h2>Fill in your details</h2>
+        <form method="post" action="{% url 'dash' %}">
+            {% csrf_token %}
+            <label for="name">.  Name:</label>
+            <input type="text" id="name" name="name" required><br><br>
+
+            <label for="year">   year:</label>
+            <input type="year" id="year" name="year" required><br><br>
+
+            <label for="collage">   collage :</label>
+            <input type="text" id="collage" name="collage" required><br><br>
+            <label for="skill">   skill</label>
+            <input type="text" id="skill" name="skill" required><br><br>
+            <label for="score">   score:</label>
+            <input type="text" id="score" name="score" required><br><br>
+            
+            
+            <div>
+                <div style="max-width:400px;margin:50px auto;font-family:sans-serif;">
+        
+          <!-- CSS -->
+          <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css"/>
+        
+          <label style="font-weight:bold;">Select Skills:</label>
+        
+          <select id="skills" name="skills" multiple>
+            <option value="python">Python</option>
+            <option value="java">Java</option>
+            <option value="cpp">C++</option>
+            <option value="c">C</option>
+            <option value="javascript">JavaScript</option>
+            <option value="typescript">TypeScript</option>
+            <option value="go">Go</option>
+            <option value="rust">Rust</option>
+            <option value="kotlin">Kotlin</option>
+            <option value="swift">Swift</option>
+            <option value="php">PHP</option>
+            <option value="ruby">Ruby</option>
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+            <option value="react">React</option>
+            <option value="angular">Angular</option>
+            <option value="vue">Vue.js</option>
+            <option value="nodejs">Node.js</option>
+            <option value="django">Django</option>
+            <option value="flask">Flask</option>
+            <option value="machine_learning">Machine Learning</option>
+            <option value="data_science">Data Science</option>
+            <option value="pandas">Pandas</option>
+            <option value="numpy">NumPy</option>
+            <option value="sql">SQL</option>
+            <option value="docker">Docker</option>
+            <option value="aws">AWS</option>
+            <option value="git">Git</option>
+          </select>
+        
+          <!-- JS -->
+          <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+        
+          <script>
+            new Choices('#skills', {
+              removeItemButton: true,
+              searchEnabled: true,
+              placeholderValue: 'Select skills...',
+              searchPlaceholderValue: 'Search...',
+              itemSelectText: ''
+            });
+          </script>
+        
+        </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+            
+
+            <input type="submit" value="Submit">
+        </form>
+        
+    </div>
+
+</body>
+</html>

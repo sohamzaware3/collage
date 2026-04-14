@@ -1,0 +1,54 @@
+*{
+    background-color: rgb(253, 254, 251);
+}
+
+body {
+    margin: 0;
+    height: 100vh;          /* Full viewport height */
+    display: flex;
+    justify-content: center; /* Horizontal center */
+    align-items: center;     /* Vertical center */
+}
+
+
+.body{
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 653px;
+    width: 703px;
+    background-color: aliceblue;
+}
+.data{
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   
+    background-color: aliceblue;
+    flex-direction: column;
+}
+.form{
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   
+    background-color: aliceblue;
+    flex-direction: column;
+}
+.actual-form{
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   
+    background-color: aliceblue;
+    flex-direction: column;
+}
+
+.gap{
+    margin-top: 933px;
+    margin-bottom: 33px;
+}

@@ -1,0 +1,23 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify-OTP</title>
+</head>
+<body>
+    <h3>Hi User !!! please Verify your OTP</h3>
+    <h6>{{otp}}</h6>
+
+    <div class="otp">
+        {% csrf_token %}
+        <form action="" method='POST'>
+            {% csrf_token %}
+            <input type="text" placeholder='enter your otp' name='get_otp'>
+            <button type="submit"> Submit OTP</button>
+           
+            </form>
+            <a href="/add/">Resend OTP</a>
+    </div>
+    
+</body>
+</html>

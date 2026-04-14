@@ -1,0 +1,217 @@
+{% comment %} {% load static %}
+<link rel="stylesheet" href="{% static "skill_matcher/dash.css" %}"> {% endcomment %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated Resume & Screener</title>
+</head>
+<body>
+    <div class="title">
+        <h3>All Details</h3>
+        <h1>{{soham_user}} value here</h1>
+        <h1>{{show_job}}</h1>
+         <h1>---------------------------</h1>
+        {% for sd in show_job %}
+       
+        <p>{{sd.name}}</p>
+        
+        {% endfor %}
+        <h1>-----------------</h1>
+        <h1>{{job_search}}</h1>
+         <h1>---------------------------</h1>
+        {% for sd in job_search %}
+       
+        <p>{{sd}}</p>
+        
+        {% endfor %}
+        <h1>-----------------</h1>
+        <h1>{{job_skill}}</h1>
+        <h1>{{job_match}}</h1>
+        <h1>{{show_multiple_id.name}}</h1>
+        <h1>---------------------------</h1>
+        {% for sd in job_match %}
+       
+        <p>{{sd.name}}</p>
+        
+        {% endfor %}
+        <h1>-----------------</h1>
+        
+        <h1>---------------------------</h1>
+        {% for sd in job_skill %}
+       
+        <p>{{sd.name}}</p>
+        
+        {% endfor %}
+        <h1>-----------------</h1>
+        <h1>---------------------------</h1>
+        {% for sd in show_multiple_id %}
+       
+        <p>{{sd.name}}</p>
+        
+        {% endfor %}
+        <h1>-----------------</h1>
+       
+        <h1>{{show_skill_by_id.name}}</h1>
+        <h1>{{soham_only_id}}</h1>
+        <h1>{{soham}}</h1>
+        <h1>---------------------------</h1>
+        {% for sd in soham %}
+        <p>{{sd.name}}</p>
+        <p>{{sd.id}}</p>
+        
+        {% endfor %}
+        <h1>-----------------</h1>
+        <h3>{{skill}}</h3>
+        {{student}}
+
+        {% for sd in skill %}
+        <p>{{sd.name}}</p>
+        <p>{{sd.id}}</p>
+        {% endfor %}
+        <h1>-----------------</h1>
+        {% for sd in student %}
+        <p>{{sd.name}}</p>
+        <p>{{sd.id}}</p>
+        {% endfor %}
+    </div>
+    <h1>--------------------------------------------------------------------------------------------</h1>
+    <div>
+        {{ val }}
+        {% for soham in val %}
+
+       <p> {{soham.no}}</p>
+
+       
+        {% endfor %}
+    </div>
+    <div>
+        {% for x  in val1 %}
+       <p> {{x}}</p>
+        {% endfor %}
+    </div>
+    <div class="table">
+        <table border='1'>
+            <tr>
+                <th>Name</th>
+                <th>Number</th>
+            </tr>
+            {% for row in data %}
+            <tr>
+
+                <td>{{row.name}}</td>
+                <td>{{row.no}}</td>
+                
+                
+                
+                
+                
+                {% endfor %}
+            </tr>
+        </table>
+        <div class="user">
+
+            {{user.email}}
+            {{user.id}}
+        </div>
+        <div>
+            {% if user.is_authenticated %}
+    <p>Welcome {{ user.username }}</p>
+{% else %}
+    <p>Please login</p>
+{% endif %}
+        </div>
+        
+    </div>
+
+    <div class="profile">
+        {% csrf_token %}
+        <form action="" name='form' method='POST'>
+            {% csrf_token %}
+            <input name='name' type="text" placeholder='Enter Your Name'>
+            <input name='no' type="text" placeholder='Enter Your Number'>
+            <input name='email' type="text" placeholder='Enter Your Email'>
+            <input name='collage' type="text" placeholder='Enter Your Collage'>
+            <input type="checkbox" name="drop" id="drop" value='Django'>
+            <input type="week" name="week" id="week"> 
+            <input type="file" name="file" id="file" >
+            <input type="range" name="s" id="">
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+
+
+    <div>
+
+
+        {% comment %} {{name}} {% endcomment %}
+
+
+        {% for n in name %}
+        {{n.name}}
+        {{n.no}}
+        {{n.collage}}
+        {{n.email}}
+        {% endfor %}
+
+
+        {% comment %} {{profile}}
+        {{name}}
+
+        {% for s in profile %}
+        <p> {{s.name}} </p>
+        {% endfor %} {% endcomment %}
+
+
+       
+       
+       
+    </div>
+
+
+    <div class="div">
+        <table>
+            <tr>
+                <th>
+                    id
+                </th>
+                <th>
+                    Username
+                </th>
+                <th>
+                    email
+                </th>
+                
+            </tr>
+
+            {% for x in user %}
+
+            <tr>
+
+            
+
+                <td>
+                    {{x.id}}
+                </td>
+                <td>
+                    {{x.username}}
+                </td>
+                <td>
+                    {{x.email}}
+                </td>
+            </tr>
+            {% endfor %}
+
+
+
+        </table>
+    </div>
+
+   
+
+
+   
+    
+</body>
+</html>
